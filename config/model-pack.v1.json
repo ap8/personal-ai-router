@@ -1,0 +1,235 @@
+{
+  "version": "v1",
+  "generated_at": "2026-02-12",
+  "host_profile": {
+    "machine": "MacBook Pro (M4 Pro)",
+    "ram_gb": 48,
+    "storage_note": "Use external SSD for model cache and media outputs."
+  },
+  "model_classes": [
+    "mini",
+    "regular",
+    "reasoning",
+    "coding",
+    "embedding",
+    "image",
+    "video",
+    "music",
+    "speech"
+  ],
+  "models": [
+    {
+      "id": "gemma3:12b",
+      "label": "Gemma 3 12B",
+      "class": "regular",
+      "modality": [
+        "text"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "good",
+      "default_enabled": true,
+      "notes": "Balanced quality/speed for daily use."
+    },
+    {
+      "id": "qwen2.5:14b",
+      "label": "Qwen 2.5 14B Instruct",
+      "class": "regular",
+      "modality": [
+        "text"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "good",
+      "default_enabled": true,
+      "notes": "Higher quality default local model."
+    },
+    {
+      "id": "llama3.1:8b",
+      "label": "Llama 3.1 8B Instruct",
+      "class": "mini",
+      "modality": [
+        "text"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "excellent",
+      "default_enabled": true,
+      "notes": "Fast fallback local model."
+    },
+    {
+      "id": "mistral-small:24b",
+      "label": "Mistral Small 24B",
+      "class": "regular",
+      "modality": [
+        "text"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "possible",
+      "default_enabled": true,
+      "notes": "Use for stronger local responses if latency is acceptable."
+    },
+    {
+      "id": "qwen2.5-coder:14b",
+      "label": "Qwen 2.5 Coder 14B",
+      "class": "coding",
+      "modality": [
+        "text",
+        "code"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "good",
+      "default_enabled": true,
+      "notes": "Primary local coding model."
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "label": "DeepSeek-R1",
+      "class": "reasoning",
+      "modality": [
+        "text"
+      ],
+      "provider": "openrouter",
+      "access": "api",
+      "local_fit": "no",
+      "default_enabled": true,
+      "notes": "Use for deep reasoning; route to API/cloud due heavy compute."
+    },
+    {
+      "id": "nomic-embed-text",
+      "label": "Nomic Embed Text",
+      "class": "embedding",
+      "modality": [
+        "embedding"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "excellent",
+      "default_enabled": true,
+      "notes": "Primary local embedding model."
+    },
+    {
+      "id": "mxbai-embed-large",
+      "label": "MXBAI Embed Large",
+      "class": "embedding",
+      "modality": [
+        "embedding"
+      ],
+      "provider": "ollama",
+      "access": "local",
+      "local_fit": "excellent",
+      "default_enabled": true,
+      "notes": "Alternative local embedding model."
+    },
+    {
+      "id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "label": "SDXL Base 1.0",
+      "class": "image",
+      "modality": [
+        "image"
+      ],
+      "provider": "huggingface",
+      "access": "cloud_gpu",
+      "local_fit": "no",
+      "default_enabled": true,
+      "notes": "Good baseline image model for cloud workflows."
+    },
+    {
+      "id": "black-forest-labs/FLUX.1-dev",
+      "label": "FLUX.1 dev",
+      "class": "image",
+      "modality": [
+        "image"
+      ],
+      "provider": "huggingface",
+      "access": "cloud_gpu",
+      "local_fit": "no",
+      "default_enabled": true,
+      "notes": "High quality image generation. Non-commercial output license."
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B",
+      "label": "Wan 2.1 T2V 1.3B",
+      "class": "video",
+      "modality": [
+        "video"
+      ],
+      "provider": "huggingface",
+      "access": "cloud_gpu",
+      "local_fit": "no",
+      "default_enabled": true,
+      "notes": "Lower-cost video generation starting point."
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-14B",
+      "label": "Wan 2.1 T2V 14B",
+      "class": "video",
+      "modality": [
+        "video"
+      ],
+      "provider": "huggingface",
+      "access": "cloud_gpu",
+      "local_fit": "no",
+      "default_enabled": true,
+      "notes": "Higher quality video model, best on rented GPU."
+    },
+    {
+      "id": "facebook/musicgen-large",
+      "label": "MusicGen Large",
+      "class": "music",
+      "modality": [
+        "audio",
+        "music"
+      ],
+      "provider": "huggingface",
+      "access": "cloud_gpu",
+      "local_fit": "no",
+      "default_enabled": true,
+      "notes": "Primary open source music generation baseline."
+    },
+    {
+      "id": "stabilityai/stable-audio-open-1.0",
+      "label": "Stable Audio Open 1.0",
+      "class": "music",
+      "modality": [
+        "audio",
+        "music"
+      ],
+      "provider": "huggingface",
+      "access": "cloud_gpu",
+      "local_fit": "no",
+      "default_enabled": false,
+      "notes": "Gated model; check license terms before commercial use."
+    },
+    {
+      "id": "openai/whisper-large-v3",
+      "label": "Whisper Large v3",
+      "class": "speech",
+      "modality": [
+        "audio",
+        "transcription"
+      ],
+      "provider": "huggingface",
+      "access": "local",
+      "local_fit": "good",
+      "default_enabled": true,
+      "notes": "Speech-to-text for prompt/audio pipelines."
+    },
+    {
+      "id": "hexgrad/Kokoro-82M",
+      "label": "Kokoro 82M",
+      "class": "speech",
+      "modality": [
+        "audio",
+        "tts"
+      ],
+      "provider": "huggingface",
+      "access": "local",
+      "local_fit": "excellent",
+      "default_enabled": true,
+      "notes": "Fast local text-to-speech voice generation."
+    }
+  ]
+}

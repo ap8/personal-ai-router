@@ -1,0 +1,105 @@
+{
+  "version": "v1",
+  "default_mode": "local_first",
+  "profiles": {
+    "m4pro_48gb": {
+      "max_local_params_b": 24,
+      "preferred_local_classes": [
+        "mini",
+        "regular",
+        "coding",
+        "embedding",
+        "speech"
+      ],
+      "always_cloud_classes": [
+        "video",
+        "music"
+      ]
+    }
+  },
+  "routing_rules": [
+    {
+      "when": {
+        "model_class": "video"
+      },
+      "route": "cloud_gpu",
+      "reason": "Video generation is too compute heavy for this local profile."
+    },
+    {
+      "when": {
+        "model_class": "music"
+      },
+      "route": "cloud_gpu",
+      "reason": "Music generation quality and speed are better on rented GPUs."
+    },
+    {
+      "when": {
+        "model_class": "reasoning"
+      },
+      "route": "api",
+      "reason": "Reasoning models are larger and slower locally."
+    },
+    {
+      "when": {
+        "model_class": "image"
+      },
+      "route": "cloud_gpu",
+      "reason": "Image workloads are bursty and better suited for cloud GPUs."
+    },
+    {
+      "when": {
+        "model_class": "embedding"
+      },
+      "route": "local",
+      "reason": "Embedding models are lightweight and cost-effective locally."
+    },
+    {
+      "when": {
+        "model_class": "coding"
+      },
+      "route": "local",
+      "reason": "Low-latency coding assistance is best local-first."
+    },
+    {
+      "when": {
+        "model_class": "mini"
+      },
+      "route": "local",
+      "reason": "Fastest response path for default chat."
+    },
+    {
+      "when": {
+        "model_class": "regular"
+      },
+      "route": "local",
+      "reason": "Use local until quality target requires cloud escalation."
+    }
+  ],
+  "fallback_order": {
+    "text": [
+      "local",
+      "api",
+      "cloud_gpu"
+    ],
+    "code": [
+      "local",
+      "api"
+    ],
+    "image": [
+      "cloud_gpu",
+      "api"
+    ],
+    "video": [
+      "cloud_gpu"
+    ],
+    "audio": [
+      "local",
+      "cloud_gpu",
+      "api"
+    ],
+    "embedding": [
+      "local",
+      "api"
+    ]
+  }
+}
